@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 초등학교 갈 준비 되었을까요?</title>
+<meta name="description" content="초등학교 생활에 필요한 6가지 준비 기술을 항목별로 살펴보고, 아이가 지금 어디까지 할 수 있는지 점검해 보세요.">
+<meta property="og:title" content="우리 아이 초등학교 갈 준비 되었을까요?">
+<meta property="og:description" content="초등학교 생활 지원을 위한 준비 기술 점검 — 신발·착석·이동·급식·화장실·도움 요청">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎒</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F7F2; --card: #FFFFFF; --ink: #22303A; --sub: #66727C; --line: #E3E6DC;
+    --green: #22695B; --green-soft: #E4EFEA; --yellow-soft: #FBF0DA; --danger: #B0483C;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    word-break: keep-all;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 60px; }
+
+  .hero { padding: 36px 4px 20px; }
+  .hero .kicker { font-size: 15px; color: var(--green); font-weight: 600; margin-bottom: 8px; }
+  .hero h1 { font-size: 27px; font-weight: 700; line-height: 1.32; margin: 0; }
+  .hero p { font-size: 15px; line-height: 1.65; color: var(--sub); margin: 14px 0 0; }
+
+  .name-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .name-box label { font-size: 14px; color: var(--sub); white-space: nowrap; }
+  .name-box input { flex: 1; min-width: 0; border: none; outline: none; font-size: 16px; font-weight: 600;
+    background: transparent; color: var(--ink); font-family: inherit; }
+
+  .legend { background: var(--yellow-soft); border-radius: 14px; padding: 16px 16px 8px; margin-bottom: 22px; }
+  .legend h2 { font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+  .legend-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 9px; font-size: 13.5px; line-height: 1.5; }
+  .dot { width: 24px; height: 24px; border-radius: 50%; color: #fff; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .legend-row .desc { color: var(--sub); }
+
+  .notice { font-size: 12.5px; line-height: 1.6; color: var(--sub); background: var(--card); border: 1px dashed var(--line);
+    border-radius: 12px; padding: 10px 12px; margin: 0 0 22px; }
+  .notice.warn { color: var(--danger); border-color: #E7C2BC; }
+
+  .section-title { font-size: 14px; font-weight: 700; margin: 0 4px 10px; }
+  .skill-btn { width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .skill-btn .emo { font-size: 24px; flex-shrink: 0; }
+  .skill-btn .body { flex: 1; min-width: 0; }
+  .skill-btn .pre { display: block; font-size: 12.5px; color: var(--sub); }
+  .skill-btn .nm { display: block; font-size: 16.5px; font-weight: 700; line-height: 1.35; }
+  .skill-btn .cnt { font-size: 12.5px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .skill-btn .cnt.full { color: var(--green); }
+
+  .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: #EDEFE7; margin-top: 7px; }
+
+  .primary { width: 100%; padding: 15px 0; border-radius: 14px; border: none; background: var(--green); color: #fff;
+    font-size: 16.5px; font-weight: 700; }
+  .link { background: none; border: none; color: var(--sub); font-size: 13px; text-decoration: underline; }
+  .center { text-align: center; }
+  .foot { text-align: center; font-size: 12px; color: var(--sub); margin-top: 26px; }
+
+  .topbar { position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding: 12px 0 10px; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; }
+  .back { border: none; background: none; font-size: 14.5px; color: var(--green); font-weight: 600; padding: 0; }
+  .saved { font-size: 13px; color: var(--sub); }
+
+  .skill-head { padding: 10px 2px 6px; }
+  .skill-head .step { font-size: 13.5px; color: var(--sub); }
+  .skill-head h2 { font-size: 23px; font-weight: 700; margin: 2px 0 10px; }
+  .intro { font-size: 14.5px; line-height: 1.68; background: var(--green-soft); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .hint { font-size: 13px; color: var(--sub); margin: 12px 2px 0; }
+
+  .group { margin-top: 18px; }
+  .group-title { font-size: 15px; font-weight: 700; color: var(--green); border-left: 3.5px solid var(--green);
+    padding-left: 10px; margin: 0 0 8px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 12px 14px; margin-bottom: 8px; }
+  .item-text { font-size: 15px; line-height: 1.55; margin: 0 0 10px; }
+  .rates { display: flex; gap: 6px; }
+  .rate { flex: 1; min-width: 0; padding: 8px 2px 9px; border-radius: 10px; border: 1.5px solid var(--line);
+    background: #FBFBF8; color: var(--sub); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .rate .sym { font-size: 13px; line-height: 1; color: var(--c); font-weight: 700; }
+  .rate .lab { font-size: 12.5px; font-weight: 600; line-height: 1.25; text-align: center; }
+  .rate.on { background: var(--c); border-color: var(--c); color: #fff; }
+  .rate.on .sym { color: #fff; }
+
+  .nav { display: flex; gap: 10px; margin-top: 24px; }
+  .nav button { padding: 13px 0; border-radius: 12px; font-size: 15px; font-weight: 700; }
+  .nav .ghost { flex: 1; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font-weight: 600; }
+  .nav .go { flex: 1.4; border: none; background: var(--green); color: #fff; }
+
+  .res-title { font-size: 23px; font-weight: 700; margin: 6px 0 2px; }
+  .res-date { font-size: 13px; color: var(--sub); margin: 0 0 16px; }
+  .res-h { font-size: 16px; font-weight: 700; margin: 26px 2px 10px; }
+  .small { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 8px 0 0; }
+
+  .sum { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 14px; }
+  .sum-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .sum-top .big { font-size: 34px; font-weight: 700; color: var(--green); line-height: 1; }
+  .sum-top .of { font-size: 15px; font-weight: 600; }
+  .tally { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 13px; color: var(--sub); }
+
+  .srow { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .srow-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 600; }
+  .srow-top .n { font-size: 13px; color: var(--sub); font-weight: 500; white-space: nowrap; }
+  .srow-top .n b { color: var(--green); }
+
+  .plist { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 8px; margin-bottom: 12px; }
+  .plist h4 { font-size: 15.5px; font-weight: 700; margin: 0 0 10px; }
+  .pitem { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+  .pitem:first-of-type { border-top: none; padding-top: 0; }
+  .tag { flex-shrink: 0; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 9px; white-space: nowrap; margin-top: 1px; }
+  .pitem .txt { font-size: 14.5px; line-height: 1.5; }
+  .pitem .grp { display: block; font-size: 12px; color: var(--sub); }
+  .plist .none { font-size: 13.5px; color: var(--sub); padding-bottom: 6px; }
+
+  .actions { margin-top: 22px; }
+
+  @media print {
+    body { background: #fff; }
+    .topbar, .actions, .no-print { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .sum, .srow, .plist, .guide { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .guide { background: var(--green-soft); border-radius: 14px; padding: 14px 16px; margin-top: 6px; }
+  .guide h3 { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+  .guide ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ─── 수행 정도 4단계 (버튼은 짧은 글자, 안내는 핸드북 설명 그대로) ───
+const RATINGS = [
+  { key: 3, sym: "○", short: "스스로 해요",   label: "스스로 해요",       desc: "도움 없이 혼자서 끝까지 해내요.", color: "#22695B", soft: "#E4EFEA" },
+  { key: 2, sym: "◐", short: "가끔 해요",     label: "가끔 스스로 해요",  desc: "스스로 하기도 하고, 도움을 받아 하기도 해요.", color: "#3F7FB5", soft: "#E4EEF6" },
+  { key: 1, sym: "△", short: "도움이 필요해요", label: "도움이 필요해요",   desc: "시작은 하지만 중간에 도움이나 말해 주기가 필요해요.", color: "#B8741F", soft: "#FAEEDC" },
+  { key: 0, sym: "☆", short: "아직 어려워요", label: "아직 어려워요",     desc: "아직 혼자 하기 어려워 대부분 도와줘야 해요.", color: "#7A6DAA", soft: "#EEEBF6" },
+];
+const R = Object.fromEntries(RATINGS.map(r => [r.key, r]));
+
+// ─── 6가지 준비 기술 (핸드북 문구) ───
+const SKILLS = [
+  { id: "shoes", pre: "등교의 시작,", name: "신발 신고 벗고 정리하기", emoji: "👟",
+    intro: "등·하교 첫 순간, 스스로 신발을 벗고 신으며 자기 자리에 정리하는 힘을 길러 줍니다. 신발 하나 신고 벗는 일도 내 자리를 찾고, 끈이나 벨크로를 다루고, 균형을 잡고, 제자리에 정리하기까지 여러 작은 기술이 모여야 스스로 할 수 있습니다.",
+    groups: [
+      { g: "신발 자리 찾기", items: ["이름표·번호·사진으로 내 신발장 찾기", "매번 같은 칸 이용하기"] },
+      { g: "신발(실내화) 벗기", items: ["벨크로 풀기", "한쪽씩 벗기", "서서 균형 잡고 벗기 (필요하면 벽 짚고 균형 잡기)"] },
+      { g: "신발(실내화) 신기", items: ["발 넣고 뒤꿈치 밀어 넣기", "벨크로 채우기", "서서 균형 잡고 신기 (필요하면 벽 짚고 균형 잡기)"] },
+      { g: "신발 정리하기", items: ["두 짝 나란히 모으기", "방향 맞춰 자기 칸에 넣기"] },
+      { g: "문제 해결하기", items: ["신발 못 찾을 때 ‘도와주세요’ 하기", "잘못 넣었을 때 바르게 옮기기"] },
+    ] },
+  { id: "sit", pre: "교실 생활의 기본,", name: "내 자리에 바르게 앉기", emoji: "🪑",
+    intro: "자기 자리를 찾아 바른 자세로 앉아, 정해진 시간 동안 활동에 참여하는 힘을 길러 줍니다. ‘앉아 있기’에는 자리 찾기, 시간 기다리기, 조절하기, 바른 자세로 참여하기 등 여러 기술이 함께 필요합니다. 가정에서는 짧은 시간부터 즐겁게 시작해 조금씩 늘려가 주세요.",
+    groups: [
+      { g: "내 자리 찾아 바르게 앉기", items: ["이름표·번호·사진으로 내 자리 찾기", "의자 당겨 바른 자세로 앉기"] },
+      { g: "정해진 시간 동안 앉아있기", items: ["좋아하는 활동을 하며 짧은 시간(3~5분) 앉아있기", "5분 이상 앉아있기", "중간에 잠깐 쉬고 다시 앉기"] },
+      { g: "앉아서 조절하기", items: ["앉아있기 힘들 때 ‘쉬고 싶어요·도와주세요’ 말하기 (그림 카드 가리키기, 몸짓 등)", "허락받고 잠깐 움직였다가 다시 앉기"] },
+      { g: "바른 자세로 참여하기", items: ["말하는 사람(선생님)과 칠판 바라보기", "자리에서 함부로 일어나지 않기", "옆 사람을 방해하지 않고 앉아있기 (손을 책상·무릎 위에 두기)"] },
+    ] },
+  { id: "move", pre: "학교 안에서 이동하기,", name: "교실 간 이동하기", emoji: "🚶",
+    intro: "목적지와 이동 순서를 알고, 줄과 차례를 지키며 안전하게 이동하는 힘을 길러 줍니다. 교실 이동에는 길 찾기뿐 아니라 하던 활동을 마치고 다음 장소로 전환하기, 선생님의 안내를 따르기, 이동이 어려울 때 도움을 요청하거나 조절하는 기술도 함께 필요합니다.",
+    groups: [
+      { g: "이동 준비하기", items: ["이동 신호 알아차리기 (종소리, 성인의 안내 등)", "하던 활동을 마치기", "다음 장소·활동 확인하기"] },
+      { g: "목적지 알기", items: ["사진·그림·말로 목적지 확인하기", "익숙한 장소의 위치 알기", "목적지까지의 이동 경로 알아보기"] },
+      { g: "전환에 참여하기", items: ["현재 장소에서 다음 장소로 이동 시작하기", "선호물·시각자료·성인의 도움을 받아 이동하기", "익숙해지면 도움이나 선호물 사용 줄여가기"] },
+      { g: "안전하게 이동하기", items: ["앞사람과 간격 유지하며 줄 서기", "복도·계단에서 뛰지 않고 걷기", "교사나 일행을 따라 이동하기"] },
+      { g: "도착 후 전환하기", items: ["목적지에 도착했음을 알기", "새 장소에서 자기 자리 찾기", "다음 활동 시작하기"] },
+    ] },
+  { id: "lunch", pre: "매일의 성장을 위해,", name: "급식 이용하기", emoji: "🍚",
+    intro: "학교 급식은 단순히 음식을 먹는 시간이 아닙니다. 손을 씻고, 차례를 기다리고, 식판과 수저를 챙기고, 알맞은 도구로 식사한 뒤 스스로 정리하는 여러 기술이 이어집니다. 처음부터 모든 과정을 혼자 하기보다, 아이가 할 수 있는 한 단계부터 맡겨 주세요.",
+    groups: [
+      { g: "식사 준비하기", items: ["식사 전에 손 씻기", "수저·물컵 등 필요한 물건 챙기기", "식사 자리를 찾아 앉기"] },
+      { g: "차례 기다리며 받기", items: ["줄 서서 차례 기다리기", "먹을 만큼 받거나 표현하기 (“조금 주세요”)", "식판(그릇) 바르게 들고 이동하기"] },
+      { g: "식사 도구 사용하기", items: ["음식에 맞는 도구(숟가락·포크·젓가락) 사용하기", "컵을 잡고 물 마시기"] },
+      { g: "바르게·안전하게 먹기", items: ["바른 자세로 골고루 먹기", "한입에 먹을 수 있는 양만 먹고 충분히 씹어 삼키기", "먹을 수 없는 껍질·뼈·씨 등 구별하기", "우유갑·포장 스스로 열기"] },
+      { g: "필요 표현하기", items: ["더 먹고 싶을 때 표현하기", "먹기 어렵거나 도움이 필요할 때 요청하기"] },
+      { g: "정리하기", items: ["흘린 음식 닦기", "사용한 수저·그릇 모으기(반납하기)", "식사 후 자기 자리 정리하기"] },
+    ] },
+  { id: "toilet", pre: "매일의 청결을 위해,", name: "화장실 이용하기", emoji: "🚻",
+    intro: "필요할 때 화장실에 가고, 옷을 내리고 올리며, 용변 후 뒤처리와 손 씻기까지 여러 과정을 스스로 수행하는 힘을 길러 줍니다. 예상하지 못한 상황에서는 어른에게 도움을 요청할 수 있어야 합니다. 매일 반복되는 화장실 이용이 가장 좋은 연습 기회입니다.",
+    groups: [
+      { g: "화장실 필요 알아차리기", items: ["소변·대변이 마려운 느낌 알아차리기", "화장실에 가고 싶다고 표현하기", "(쉬는 시간·외출 전) 미리 다녀오기"] },
+      { g: "화장실 찾고 들어가기", items: ["화장실 위치 찾기", "노크로 빈 칸 확인하고 들어가기", "문 닫고 잠그기"] },
+      { g: "옷 조절하기", items: ["바지·속옷 내리기", "용변 후 다시 올려 입고 매무새 정돈하기"] },
+      { g: "용변 보고 처리하기", items: ["양변기·소변기 바르게 사용하기", "용변 후 스스로 닦기", "손에 묻었을 때 휴지로 닦기"] },
+      { g: "마무리하기", items: ["사용 후 물 내리기", "비누로 손 씻고 닦기"] },
+      { g: "문제 해결하기", items: ["옷이 젖거나 더러워졌을 때 도움 요청하기", "휴지가 없거나 문 열기 어려울 때 도움 요청하기"] },
+    ] },
+  { id: "help", pre: "문제 해결의 한 방법,", name: "도움 요청하기", emoji: "🙋",
+    intro: "학교생활에서는 모든 일을 혼자 해결할 필요는 없습니다. 어려운 상황을 알아차리고, 자신에게 가능한 방법으로 도움을 요청하는 것 또한 중요한 문제 해결 기술입니다. 말뿐 아니라 몸짓, 그림카드, AAC 등 아이가 가장 잘 사용할 수 있는 방법으로 연습해 주세요.",
+    groups: [
+      { g: "도움이 필요한 상황 알기", items: ["혼자 해결할 수 있는 일과 도움이 필요한 일 구별하기", "어려움이 생겼을 때 멈추고 도와줄 사람 찾기"] },
+      { g: "나의 표현 방법 찾기", items: ["말·몸짓·그림카드·AAC 등 잘 사용할 수 있는 방법 정하기", "같은 방법으로 여러 상황에서 요청해 보기"] },
+      { g: "어른의 주의 끌기", items: ["가까이 가기", "이름 부르기·손 들기·손짓 등으로 신호 보내기", "어른이 반응할 때까지 잠깐 기다리기"] },
+      { g: "도움 요청하기", items: ["“도와주세요” 표현하기", "필요한 것을 구체적으로 표현하기"] },
+      { g: "상태·불편함 알리기", items: ["“아파요”, “화장실 가고 싶어요” 표현하기", "“쉬고 싶어요”, “그만하고 싶어요”, “너무 시끄러워요” 표현하기"] },
+      { g: "도움 받은 뒤 이어가기", items: ["안내를 듣고 다시 시도하기", "도움을 받은 뒤 활동으로 돌아가기"] },
+    ] },
+];
+
+// ─── 상태 & 기기 저장 ───
+const KEY = "readycheck:v1";
+const S = { view: "home", cur: 0, ratings: {}, childName: "", confirmReset: false, saved: "" };
+let canSave = true;
+try { localStorage.setItem("__rc_test", "1"); localStorage.removeItem("__rc_test"); } catch (e) { canSave = false; }
+
+function load() {
+  if (!canSave) return;
+  try {
+    const v = localStorage.getItem(KEY);
+    if (v) { const d = JSON.parse(v); S.ratings = d.ratings || {}; S.childName = d.childName || ""; }
+  } catch (e) { /* 저장된 기록 없음 */ }
+}
+function save() {
+  if (!canSave) { S.saved = "err"; return; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ratings: S.ratings, childName: S.childName, savedAt: new Date().toISOString() }));
+    S.saved = "ok";
+  } catch (e) { S.saved = "err"; }
+}
+
+// ─── 도우미 ───
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const itemId = (sid, gi, ii) => `${sid}:${gi}:${ii}`;
+const totalItems = s => s.groups.reduce((a, g) => a + g.items.length, 0);
+function countsFor(s) {
+  const c = {};
+  s.groups.forEach((g, gi) => g.items.forEach((_, ii) => {
+    const r = S.ratings[itemId(s.id, gi, ii)];
+    if (r !== undefined) c[r] = (c[r] || 0) + 1;
+  }));
+  return c;
+}
+const sumCounts = c => Object.values(c).reduce((a, b) => a + b, 0);
+function bar(counts, total) {
+  return `<div class="bar" aria-hidden="true">${RATINGS.map(r => {
+    const n = counts[r.key] || 0;
+    return n ? `<div style="width:${(n / total) * 100}%;background:${r.color}"></div>` : "";
+  }).join("")}</div>`;
+}
+
+// ─── 화면: 홈 ───
+function homeView() {
+  return `
+  <header class="hero">
+    <div class="kicker">초등학교 생활 지원을 위한 준비 기술 점검</div>
+    <h1>우리 아이,<br>초등학교 갈 준비 되었을까요?</h1>
+    <p>학교생활에서 자주 쓰는 6가지 준비 기술을 항목별로 살펴보고, 아이가 지금 어디까지 할 수 있는지 표시해 보세요.</p>
+  </header>
+
+  <div class="name-box">
+    <label for="childName">아이 이름</label>
+    <input id="childName" value="${esc(S.childName)}" placeholder="예: 지민" autocomplete="off">
+  </div>
+
+  <section class="legend">
+    <h2>이렇게 표시해요</h2>
+    ${RATINGS.map(r => `
+      <div class="legend-row">
+        <span class="dot" style="background:${r.color}">${r.sym}</span>
+        <div><b>${r.label}</b> <span class="desc">— ${r.desc}</span></div>
+      </div>`).join("")}
+  </section>
+
+  ${canSave
+    ? `<p class="notice">기록은 지금 쓰는 이 기기(브라우저)에만 저장돼요. 다른 기기에서는 보이지 않고, 인터넷 사용 기록을 지우면 함께 지워질 수 있어요.</p>`
+    : `<p class="notice warn">이 환경에서는 기록이 저장되지 않아요. 페이지를 닫으면 표시한 내용이 사라집니다.</p>`}
+
+  <h2 class="section-title">준비 기술 6가지</h2>
+  ${SKILLS.map((s, i) => {
+    const total = totalItems(s), counts = countsFor(s), done = sumCounts(counts);
+    return `
+    <button class="skill-btn" data-act="open" data-i="${i}">
+      <span class="emo" aria-hidden="true">${s.emoji}</span>
+      <span class="body">
+        <span class="pre">${s.pre}</span>
+        <span class="nm">${s.name}</span>
+        ${bar(counts, total)}
+      </span>
+      <span class="cnt ${done === total ? "full" : ""}">${done}/${total}</span>
+    </button>`;
+  }).join("")}
+
+  <button class="primary" data-act="result" style="margin-top:14px">점검 결과 보기</button>
+
+  <div class="center" style="margin-top:22px">
+    ${!S.confirmReset
+      ? `<button class="link" data-act="resetAsk">기록 전체 지우기</button>`
+      : `<span style="font-size:13.5px">모든 표시를 지울까요?
+           <button class="link" data-act="resetYes" style="color:var(--danger);font-weight:700;text-decoration:none">네, 지워요</button>
+           <button class="link" data-act="resetNo" style="text-decoration:none">아니요</button></span>`}
+  </div>
+  <p class="foot">『우리 아이 초등학교 갈 준비 되었을까요?』 핸드북과 함께 사용해 주세요.</p>`;
+}
+
+// ─── 화면: 기술별 점검 ───
+function skillView() {
+  const s = SKILLS[S.cur], last = S.cur === SKILLS.length - 1;
+  const savedText = S.saved === "ok" ? "저장됨 ✓" : S.saved === "err" ? "저장되지 않는 환경이에요" : "";
+  return `
+  <div class="topbar">
+    <button class="back" data-act="home">← 목록으로</button>
+    <span class="saved" style="${S.saved === "err" ? "color:var(--danger)" : ""}">${savedText}</span>
+  </div>
+  <header class="skill-head">
+    <div class="step">${S.cur + 1} / 6 · ${s.pre}</div>
+    <h2>${s.emoji} ${s.name}</h2>
+    <p class="intro">${s.intro}</p>
+    <p class="hint">항목마다 지금 아이 모습에 가장 가까운 것을 눌러 주세요. 다시 누르면 선택이 풀려요.</p>
+  </header>
+  ${s.groups.map((g, gi) => `
+    <section class="group">
+      <h3 class="group-title">${g.g}</h3>
+      ${g.items.map((it, ii) => {
+        const id = itemId(s.id, gi, ii), sel = S.ratings[id];
+        return `
+        <div class="item">
+          <p class="item-text">${it}</p>
+          <div class="rates" role="group" aria-label="수행 정도">
+            ${RATINGS.map(r => {
+              const on = sel === r.key;
+              return `<button class="rate ${on ? "on" : ""}" style="--c:${r.color}" data-act="rate" data-id="${id}" data-key="${r.key}" aria-pressed="${on}" aria-label="${r.label}">
+                <span class="sym" aria-hidden="true">${r.sym}</span><span class="lab">${r.short}</span></button>`;
+            }).join("")}
+          </div>
+        </div>`;
+      }).join("")}
+    </section>`).join("")}
+  <div class="nav">
+    ${S.cur > 0 ? `<button class="ghost" data-act="prev">← 이전 기술</button>` : ""}
+    ${!last ? `<button class="go" data-act="next">다음 기술 →</button>` : `<button class="go" data-act="result">점검 결과 보기</button>`}
+  </div>`;
+}
+
+// ─── 화면: 결과 ───
+function resultView() {
+  const name = S.childName.trim();
+  const d = new Date();
+  const dateText = `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. 점검`;
+
+  // 전체 요약
+  const all = {};
+  SKILLS.forEach(s => { const c = countsFor(s); Object.keys(c).forEach(k => all[k] = (all[k] || 0) + c[k]); });
+  const grand = SKILLS.reduce((a, s) => a + totalItems(s), 0);
+  const done = sumCounts(all);
+  const self = all[3] || 0;
+
+  const summary = `
+  <section class="sum">
+    <div class="sum-top"><span class="big">${self}</span><span class="of">/ 전체 ${grand}개 항목을 스스로 해요</span></div>
+    ${bar(all, grand)}
+    <div class="tally">${RATINGS.map(r => `<span><b style="color:${r.color}">${r.sym}</b> ${r.short} ${all[r.key] || 0}</span>`).join("")}</div>
+    ${done < grand ? `<p class="small">아직 표시하지 않은 항목이 ${grand - done}개 있어요.</p>` : ""}
+  </section>`;
+
+  // 기술별로 보기
+  const perSkill = SKILLS.map(s => {
+    const total = totalItems(s), c = countsFor(s);
+    return `
+    <div class="srow">
+      <div class="srow-top"><span>${s.emoji} ${s.name}</span><span class="n">스스로 해요 <b>${c[3] || 0}</b>/${total}</span></div>
+      ${bar(c, total)}
+    </div>`;
+  }).join("");
+
+  // 연습할 기술 목록: ‘가끔 해요’ → ‘도움이 필요해요’ → ‘아직 어려워요’ 순
+  const practice = SKILLS.map(s => {
+    const list = [];
+    s.groups.forEach((g, gi) => g.items.forEach((it, ii) => {
+      const r = S.ratings[itemId(s.id, gi, ii)];
+      if (r !== undefined && r < 3) list.push({ g: g.g, it, r });
+    }));
+    list.sort((a, b) => b.r - a.r);
+    const marked = sumCounts(countsFor(s));
+    let inner;
+    if (!marked) inner = `<div class="none">아직 표시하지 않았어요.</div>`;
+    else if (!list.length) inner = `<div class="none">표시한 항목을 모두 스스로 해요.</div>`;
+    else inner = list.map(p => `
+      <div class="pitem">
+        <span class="tag" style="background:${R[p.r].soft};color:${R[p.r].color}">${R[p.r].sym} ${R[p.r].short}</span>
+        <span class="txt"><span class="grp">${p.g}</span>${p.it}</span>
+      </div>`).join("");
+    return `<div class="plist"><h4>${s.emoji} ${s.name}</h4>${inner}</div>`;
+  }).join("");
+
+  return `
+  <div class="topbar"><button class="back" data-act="home">← 목록으로</button><span></span></div>
+  <h2 class="res-title">${name ? esc(name) + "의 점검 결과" : "점검 결과"}</h2>
+  <p class="res-date">${dateText}</p>
+
+  ${summary}
+  <p class="small">점수로 합격·불합격을 가리는 결과가 아니에요. 모든 기술을 완벽히 갖추고 입학하는 아이는 없고, 지금 표시는 ‘출발점’이에요.</p>
+
+  <h3 class="res-h">기술별로 보기</h3>
+  ${perSkill}
+
+  <h3 class="res-h">연습할 기술 목록</h3>
+  <p class="small" style="margin:-4px 2px 12px">‘가끔 해요’ → ‘도움이 필요해요’ → ‘아직 어려워요’ 순서로 정리했어요. 조금만 도우면 스스로 할 수 있는 항목부터 연습해 보세요.</p>
+  ${practice}
+
+  <div class="guide">
+    <h3>이렇게 활용해 주세요</h3>
+    <ul>
+      <li>핸드북의 ‘언제·어디서, 어떻게 지도하나요?’를 보며 일상 속에서 조금씩 연습해요.</li>
+      <li>한두 달 뒤 다시 점검하면 아이의 변화를 확인할 수 있어요.</li>
+      <li>인쇄하거나 PDF로 저장해 유치원·어린이집 선생님과 함께 보셔도 좋아요.</li>
+    </ul>
+  </div>
+  <div class="actions">
+    <button class="primary" data-act="print">결과 인쇄하기 · PDF로 저장</button>
+  </div>
+  <p class="foot">이 결과는 진단이 아니라 가정에서의 관찰 기록이에요.</p>`;
+}
+
+// ─── 그리기 & 동작 ───
+const app = document.getElementById("app");
+function render(keepScroll) {
+  const y = window.scrollY;
+  app.innerHTML = S.view === "home" ? homeView() : S.view === "skill" ? skillView() : resultView();
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === "open")      { S.cur = +b.dataset.i; S.view = "skill"; S.saved = ""; render(); }
+  else if (act === "home") { S.view = "home"; render(); }
+  else if (act === "result") { S.view = "result"; render(); }
+  else if (act === "prev") { S.cur--; S.saved = ""; render(); }
+  else if (act === "next") { S.cur++; S.saved = ""; render(); }
+  else if (act === "rate") {
+    const id = b.dataset.id, key = +b.dataset.key;
+    if (S.ratings[id] === key) delete S.ratings[id]; else S.ratings[id] = key;
+    save(); render(true);
+  }
+  else if (act === "resetAsk") { S.confirmReset = true; render(true); }
+  else if (act === "resetNo")  { S.confirmReset = false; render(true); }
+  else if (act === "resetYes") { S.ratings = {}; S.confirmReset = false; save(); render(true); }
+  else if (act === "print")    { window.print(); }
+});
+
+app.addEventListener("input", e => {
+  if (e.target.id === "childName") { S.childName = e.target.value; save(); }
+});
+
+load();
+render();
+</script>
+</body>
+</html>
