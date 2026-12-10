@@ -152,8 +152,6 @@
   .res-btn.on { border-color: var(--green); background: var(--green-soft); color: var(--green); }
   .res-btn.off { color: #A6AEB4; border-style: dashed; cursor: default; }
   .res-btn .soon { font-size: 11px; font-weight: 500; }
-  .vid { margin-top: 10px; border-radius: 12px; overflow: hidden; background: #000; }
-  .vid video { display: block; width: 100%; height: auto; }
   .lib { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 22px; }
   .lib h2 { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
   .lib p { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 0 0 10px; }
@@ -209,6 +207,15 @@
     .wrap { width: 100% !important; }
   }
 
+  .story { padding-top: 4px; }
+  .story-kicker { font-size: 13px; color: var(--green); font-weight: 700; margin: 4px 2px 2px; }
+  .story-title { font-size: 21px; font-weight: 700; margin: 0 2px 12px; }
+  .story-img { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .story-img img { display: block; width: 100%; height: auto; }
+  .story-text { font-size: 19px; line-height: 1.7; font-weight: 600; margin: 16px 4px 10px; min-height: 3.4em; }
+  .story-dots { display: flex; gap: 6px; justify-content: center; margin: 6px 0 0; }
+  .story-dots span { width: 8px; height: 8px; border-radius: 50%; background: #D5DACE; }
+  .story-dots span.on { background: var(--green); width: 20px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -309,21 +316,77 @@ const TIPS = [
 
 // ─── 함께 보는 자료 ───
 // 파일을 올린 뒤 이름만 맞추면 돼요. 비워 두면 ‘준비 중’으로 보여요.
-//   카드뉴스: cards/1.jpg …  /  영상: videos/1.mp4 …  /  핸드북: handbook/1.pdf …
+//   카드뉴스: cards/1.jpg …  /  사회적 상황 이야기: stories/1/ …  /  핸드북: handbook/1.pdf …
 const RES = {
   handbook: "handbook/handbook.pdf",
   skills: [
-    { card: "", video: "videos/1.mp4", book: "handbook/1.pdf" },
-    { card: "", video: "", book: "handbook/2.pdf" },
-    { card: "", video: "", book: "handbook/3.pdf" },
-    { card: "", video: "", book: "handbook/4.pdf" },
-    { card: "", video: "", book: "handbook/5.pdf" },
+    { card: "", story: true, book: "handbook/1.pdf" },
+    { card: "", story: true, book: "handbook/2.pdf" },
+    { card: "", story: true, book: "handbook/3.pdf" },
+    { card: "", story: true, book: "handbook/4.pdf" },
+    { card: "", story: true, book: "handbook/5.pdf" },
   ],
 };
 
+// ─── 사회적 상황 이야기 (그림: stories/기술번호/0~6.jpg — 0은 전체 그림, 1~6은 단계 그림) ───
+const STORIES = [
+  { title: "학교에 가면 실내화로 갈아 신어요", pages: [
+    "나는 학교에 다녀요. 학교 안에서는 보통 실내화를 신어요.",
+    "학교에 들어가면 실내화를 갈아 신는 곳이 있어요. 나는 그곳으로 걸어가요.",
+    "신발장에는 칸이 많아요. 내 칸에는 내 이름이 붙어 있어서, 나는 내 자리를 찾을 수 있어요.",
+    "실내화를 꺼내 바닥에 두 짝을 나란히 놓아요.",
+    "서서 한쪽 신발을 벗고 실내화를 신어요. 흔들리면 신발장을 잡아도 괜찮아요.",
+    "반대쪽도 똑같이 갈아 신어요. 뒤꿈치를 세워 신으면 걷기 편해요.",
+    "벗은 신발은 두 짝을 모아 내 칸에 넣고 교실로 가요.",
+    "스스로 갈아 신으면 선생님도 나도 기분이 좋아요. 잘 모를 때는 선생님께 “도와주세요.”라고 말할 수 있어요.",
+  ] },
+  { title: "교실에는 내 자리가 있어요", pages: [
+    "교실에는 책상과 의자가 많아요. 그중 하나가 내 자리예요.",
+    "내 자리에는 내 이름이 있어요. 나는 이름을 보고 내 자리를 찾아요.",
+    "의자를 뒤로 살짝 빼요.",
+    "몸을 책상 쪽으로 하고 의자에 앉아요.",
+    "의자를 당기고 허리를 펴요. 발은 바닥에 닿게 해요.",
+    "선생님이 이야기하실 때 나는 선생님과 칠판을 봐요. 친구들도 함께 배우고 있어요.",
+    "앉아 있는 시간은 정해져 있어요. 시계를 보면 언제 끝나는지 알 수 있어요.",
+    "힘들면 선생님께 알리고 잠깐 쉴 수 있어요. 바르게 앉으면 이야기가 더 잘 들려요.",
+  ] },
+  { title: "학교에서는 여러 곳으로 이동해요", pages: [
+    "학교에는 교실 말고도 미술실, 급식실, 도서실이 있어요. 가끔 다른 곳으로 이동해요.",
+    "종이 울리거나 선생님이 “이제 미술실로 가요.”라고 하시면 이동할 시간이에요.",
+    "어디로 가는지 사진이나 그림으로 확인해요.",
+    "하던 일을 멈추고 필요한 물건을 챙겨요.",
+    "친구들과 줄을 서요. 앞 친구와 조금 떨어져 서서, 선생님이나 친구를 따라 출발해요.",
+    "복도에서는 천천히 걸어요. 계단에서는 손잡이를 잡아요.",
+    "도착하면 내 자리를 찾아 앉아요.",
+    "길을 잘 모르면 선생님께 물어볼 수 있어요. 차근차근 이동하면 안전해요.",
+  ] },
+  { title: "학교에서 점심을 먹어요", pages: [
+    "학교에서는 급식실에서 친구들과 함께 점심을 먹어요.",
+    "급식실에서는 줄을 서서 차례를 기다려요.",
+    "내 차례가 되면 식판과 수저를 챙겨요.",
+    "조리사님이 음식을 담아 주세요. 나는 식판을 잡고 차례대로 받아요.",
+    "식판을 두 손으로 들고 내 자리로 가서 앉아요.",
+    "숟가락과 젓가락으로 천천히 먹어요. 흘리면 닦을 수 있어요.",
+    "다 먹으면 남은 음식은 국그릇에 모아 버리고, 식판과 수저를 반납해요.",
+    "먹기 어려운 음식이 있거나 더 먹고 싶으면 선생님께 말할 수 있어요.",
+  ] },
+  { title: "학교 화장실을 이용해요", pages: [
+    "학교에도 화장실이 있어요. 쉬는 시간에 화장실에 다녀올 수 있어요.",
+    "쉬나 응가가 마려운 느낌이 들 수 있어요. 그럴 때가 화장실에 갈 때예요.",
+    "화장실 표시를 보고 들어가서 비어 있는 칸을 찾아요.",
+    "칸에 들어가면 문을 잠가요. 옷은 필요한 만큼만 내려요.",
+    "용변을 보고 휴지로 닦아요. 속옷과 바지를 올려 정리해요.",
+    "물을 내리고, 비누로 손을 씻어요.",
+    "손을 닦고 교실로 돌아가요.",
+    "실수를 해도 괜찮아요. 선생님께 “도와주세요.”라고 말하면 도와주세요.",
+  ] },
+];
+// 쪽마다 쓸 그림: 처음·마무리는 전체 그림(0), 가운데 6쪽은 단계 그림(1~6)
+const storyImg = (n, k) => `stories/${n + 1}/${k === 0 || k === 7 ? 0 : k}.jpg`;
+
 // ─── 상태 & 기기 저장 ───
 const KEY = "readycheck:v2";
-const S = { view: "home", cur: 0, ratings: {}, childName: "", confirmReset: false, saved: "", video: false, plan: { on: [], steps: {} } };
+const S = { view: "home", cur: 0, ratings: {}, childName: "", confirmReset: false, saved: "", pg: 0, plan: { on: [], steps: {} } };
 let canSave = true;
 try { localStorage.setItem("__rc_test", "1"); localStorage.removeItem("__rc_test"); } catch (e) { canSave = false; }
 
@@ -364,7 +427,7 @@ function bar(counts, total) {
 }
 
 const ICO = {
-  video: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>`,
+  story: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>`,
   card: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="9.5" cy="9" r="1.8"/><path d="M5 17l4.5-4.5 3 3 2.5-2.5L19 17"/></svg>`,
   book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg>`,
 };
@@ -372,18 +435,35 @@ function resBox(i) {
   const r = RES.skills[i] || {};
   const btn = (kind, label, url) => {
     if (!url) return `<span class="res-btn off" aria-disabled="true">${ICO[kind]}${label}<span class="soon">준비 중</span></span>`;
-    if (kind === "video") return `<button class="res-btn ${S.video ? "on" : ""}" data-act="video" aria-expanded="${S.video}">${ICO.video}${S.video ? "영상 닫기" : label}</button>`;
+    if (kind === "story") return `<button class="res-btn" data-act="story" data-i="${i}">${ICO.story}${label}</button>`;
     return `<a class="res-btn" href="${esc(url)}" target="_blank" rel="noopener">${ICO[kind]}${label}</a>`;
   };
   return `
   <section class="res">
     <h3>함께 보면 좋아요</h3>
     <div class="res-btns">
-      ${btn("video", "영상 보기", r.video)}
       ${btn("card", "카드뉴스", r.card)}
       ${btn("book", "핸드북", r.book)}
     </div>
-    ${S.video && r.video ? `<div class="vid"><video src="${esc(r.video)}" controls playsinline preload="metadata"></video></div>` : ""}
+  </section>`;
+}
+
+// ─── 화면: 사회적 상황 이야기 ───
+function storyView() {
+  const st = STORIES[S.cur], n = st.pages.length, k = Math.min(S.pg, n - 1);
+  const label = k === 0 ? "처음" : k === n - 1 ? "마무리" : `${k}`;
+  return `
+  <div class="topbar"><button class="back" data-act="open" data-i="${S.cur}">← ${SKILLS[S.cur].name}</button><span class="saved">${k + 1} / ${n}</span></div>
+  <section class="story" aria-live="polite">
+    <p class="story-kicker">사회적 상황 이야기 · ${label}</p>
+    <h2 class="story-title">${st.title}</h2>
+    <div class="story-img"><img src="${storyImg(S.cur, k)}" alt="${esc(st.title)} ${label} 그림"></div>
+    <p class="story-text">${st.pages[k]}</p>
+    <div class="story-dots" aria-hidden="true">${st.pages.map((_, j) => `<span class="${j === k ? "on" : ""}"></span>`).join("")}</div>
+    <div class="nav">
+      ${k > 0 ? `<button class="ghost" data-act="spg" data-d="-1">← 앞으로</button>` : ""}
+      ${k < n - 1 ? `<button class="go" data-act="spg" data-d="1">다음 →</button>` : `<button class="go" data-act="open" data-i="${S.cur}">다 읽었어요</button>`}
+    </div>
   </section>`;
 }
 
@@ -440,7 +520,7 @@ function homeView() {
 
   <section class="lib">
     <h2>핸드북 전체 보기</h2>
-    <p>기술별 영상·카드뉴스·핸드북은 각 기술 화면의 ‘함께 보면 좋아요’에서 볼 수 있어요.</p>
+    <p>기술별 카드뉴스·핸드북은 각 기술 화면의 ‘함께 보면 좋아요’에서 볼 수 있어요.</p>
     <a class="primary" href="${esc(RES.handbook)}" target="_blank" rel="noopener" style="background:var(--card);color:var(--green);border:1.5px solid var(--green)">핸드북 전체 열기 (PDF)</a>
   </section>
 
@@ -660,19 +740,19 @@ function resultView() {
 // ─── 그리기 & 동작 ───
 const app = document.getElementById("app");
 // 주소 끝 #s1~#s6 → 그 기술 화면, #result → 결과 화면 (카드뉴스 QR용)
-function viewHash() { return S.view === "skill" ? "#s" + (S.cur + 1) : S.view === "result" ? "#result" : S.view === "plan" ? "#plan" : ""; }
+function viewHash() { return S.view === "skill" ? "#s" + (S.cur + 1) : S.view === "story" ? "#story" + (S.cur + 1) : S.view === "result" ? "#result" : S.view === "plan" ? "#plan" : ""; }
 function fromHash() {
-  const h = location.hash, m = h.match(/^#s([1-5])$/);
+  const h = location.hash, m = h.match(/^#s([1-5])$/), ms = h.match(/^#story([1-5])$/);
   if (m) { S.view = "skill"; S.cur = +m[1] - 1; }
+  else if (ms) { S.view = "story"; S.cur = +ms[1] - 1; S.pg = 0; }
   else if (h === "#result") S.view = "result";
   else if (h === "#plan") S.view = "plan";
   else S.view = "home";
-  S.video = false;
 }
 function render(keepScroll) {
   const y = window.scrollY;
   if (location.hash !== viewHash()) history.replaceState(null, "", viewHash() || location.pathname + location.search);
-  app.innerHTML = S.view === "home" ? homeView() : S.view === "skill" ? skillView() : S.view === "plan" ? planView() : resultView();
+  app.innerHTML = S.view === "home" ? homeView() : S.view === "skill" ? skillView() : S.view === "story" ? storyView() : S.view === "plan" ? planView() : resultView();
   window.scrollTo(0, keepScroll ? y : 0);
 }
 
@@ -680,9 +760,9 @@ app.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const act = b.dataset.act;
-  if (act !== "video" && act !== "rate") S.video = false;
   if (act === "open")      { S.cur = +b.dataset.i; S.view = "skill"; S.saved = ""; render(); }
-  else if (act === "video") { S.video = !S.video; render(true); }
+  else if (act === "story") { S.cur = +b.dataset.i; S.pg = 0; S.view = "story"; render(); }
+  else if (act === "spg") { S.pg = Math.max(0, Math.min(STORIES[S.cur].pages.length - 1, S.pg + +b.dataset.d)); render(); }
   else if (act === "home") { S.view = "home"; render(); }
   else if (act === "result") { S.view = "result"; render(); }
   else if (act === "plan") { S.view = "plan"; if (!S.plan.on.some(Boolean) && Object.keys(S.ratings).length) { autoPick(); save(); } render(); }
@@ -712,6 +792,14 @@ app.addEventListener("input", e => {
 });
 
 window.addEventListener("hashchange", () => { fromHash(); render(); });
+let tx = null;
+app.addEventListener("touchstart", e => { if (S.view === "story") tx = e.touches[0].clientX; }, { passive: true });
+app.addEventListener("touchend", e => {
+  if (S.view !== "story" || tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) < 50) return;
+  S.pg = Math.max(0, Math.min(STORIES[S.cur].pages.length - 1, S.pg + (dx < 0 ? 1 : -1))); render();
+});
 load();
 fromHash();
 render();
