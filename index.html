@@ -320,9 +320,9 @@ const TIPS = [
 const RES = {
   handbook: "handbook/handbook.pdf",
   skills: [
-    { card: "", story: true, book: "handbook/1.pdf" },
-    { card: "", story: true, book: "handbook/2.pdf" },
-    { card: "", story: true, book: "handbook/3.pdf" },
+    { card: "cards/1.jpg", story: true, book: "handbook/1.pdf" },
+    { card: "cards/2.jpg", story: true, book: "handbook/2.pdf" },
+    { card: "cards/3.jpg", story: true, book: "handbook/3.pdf" },
     { card: "", story: true, book: "handbook/4.pdf" },
     { card: "", story: true, book: "handbook/5.pdf" },
   ],
@@ -744,7 +744,6 @@ function viewHash() { return S.view === "skill" ? "#s" + (S.cur + 1) : S.view ==
 function fromHash() {
   const h = location.hash, m = h.match(/^#s([1-5])$/), ms = h.match(/^#story([1-5])$/);
   if (m) { S.view = "skill"; S.cur = +m[1] - 1; }
-  else if (ms) { S.view = "story"; S.cur = +ms[1] - 1; S.pg = 0; }
   else if (h === "#result") S.view = "result";
   else if (h === "#plan") S.view = "plan";
   else S.view = "home";
